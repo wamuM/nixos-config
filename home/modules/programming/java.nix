@@ -1,2 +1,6 @@
-{ config, lib, ... }:
-{}
+{ config, lib, pkgs, ... }:
+{
+ home.packages = with pkgs; [
+ jdk
+];
+}
