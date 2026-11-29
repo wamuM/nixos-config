@@ -13,6 +13,7 @@
         ../modules/networks/eduroam.nix
         ../modules/networks/pronaos.nix
         ../modules/networks/upclink.nix
+        ../modules/networks/proton-vpn.nix
 
         ../modules/steam.nix
     ];
