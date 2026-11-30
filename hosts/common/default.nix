@@ -3,7 +3,7 @@
  imports = [
     ./sops.nix
     ./fonts.nix
-    ./gnupg.nix
+    ./keys.nix
     ./locale.nix
     ./bash-utils.nix 
     ./networking.nix

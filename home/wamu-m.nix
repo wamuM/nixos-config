@@ -27,6 +27,7 @@ imports = [
     ./modules/browsers/gemini.nix
     ./modules/browsers/thunderbird.nix
     ./modules/browsers/matrix.nix
+    ./modules/browsers/fediverse.nix
 
     ./modules/programs/opencpn.nix
 ];
