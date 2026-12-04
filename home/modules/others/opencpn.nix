@@ -1,7 +1,7 @@
 { pkgs, lib, config, ...}:
 {
     imports = [
-        ./flatpak.nix
+        ../flatpak.nix
     ];
     config = {
         services.flatpak = {

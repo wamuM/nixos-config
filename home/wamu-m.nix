@@ -1,35 +1,54 @@
 {config, pkgs, lib, ...}:
 {
 imports = [ 
-    ./modules/user-config.nix
-    ./modules/dotfiles.nix
-
+    # WindowManager
     ./modules/awesome.nix
 
-    ./modules/programs/nvim.nix
-    ./modules/programs/git.nix
-    ./modules/programs/ssh.nix
+    # Config
+    ./modules/dotfiles.nix
+    ./modules/user-config.nix
 
-    ./modules/terminal/bash.nix
-    ./modules/terminal/qalc.nix
-    ./modules/terminal/tmux.nix
+    # Terminal
     ./modules/terminal/st.nix
+    ./modules/terminal/bash.nix
+    ./modules/terminal/tmux.nix
+    ./modules/terminal/ssh.nix
 
-    ./modules/media/pdf.nix
-    ./modules/media/office.nix
-    ./modules/media/vectors.nix
-    ./modules/media/3dprinting.nix
+    # Games
+    ./modules/games/supertuxkart.nix
+    
+    # Coding
+    ./modules/coding/git.nix
+    ./modules/coding/editors/nvim.nix
+    ./modules/coding/languages # imports all of them
 
-    ./modules/games
-    ./modules/programming 
+    # Media
+    #3D
+    ./modules/media/3D/slicer/orca.nix
+    ./modules/media/3D/printer/pronterface.nix
+    #PDF
+    ./modules/media/pdf/zathura.nix
+    #image
+    ./modules/media/image/inkscape.nix
+    #office
+    ./modules/media/office/libre-office.nix
 
-    ./modules/browsers/firefox.nix
-    ./modules/browsers/gemini.nix
-    ./modules/browsers/thunderbird.nix
-    ./modules/browsers/matrix.nix
-    ./modules/browsers/fediverse.nix
+    # Browsers
+    ./modules/browsers/www/firefox.nix
+    ./modules/browsers/gemini/amfora.nix
 
-    ./modules/programs/opencpn.nix
+    # Messaging
+    ./modules/messaging/email/thunderbird.nix
+    ./modules/messaging/matrix/cinny.nix
+
+    # Social
+    ./modules/social/fediverse/tuba.nix
+
+    # OTHER STUFF
+    ./modules/others/qalc.nix
+    ./modules/others/opencpn.nix
+    ./modules/others/bitwarden.nix
+
 ];
 options = {};
 config = {
