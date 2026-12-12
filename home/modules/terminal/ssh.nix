@@ -1,4 +1,4 @@
-{ config, inputs, ... }:
+{ config, inputs, lib, ... }:
 {
 	programs.ssh.enable = false;
 
@@ -7,12 +7,13 @@
     ];
 
     sops = {
-        age = {
-            sshKeyPaths = ["/home/${config.home.username}/.ssh/user"];
-            keyFile = "/home/${config.home.username}/.config/sops/age/keys.txt";
-            generateKey = true;
+         age = {
+             sshKeyPaths = ["/home/${config.home.username}/.ssh/user"];
+             keyFile = "/home/${config.home.username}/.config/sops/age/keys.txt";
+             generateKey = true;
         };
-
+        # gnupg.home = lib.mkIf config.programs.gpg.enable config.programs.gpg.homedir;
+    
         defaultSopsFile = ../../../secrets/users/wamu-m.yaml;
         validateSopsFiles = false;
 

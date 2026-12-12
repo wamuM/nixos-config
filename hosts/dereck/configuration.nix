@@ -10,16 +10,16 @@
         ../modules/sessions/awesome.nix
 
         ../modules/networks/eduroam.nix
-#        ../modules/networks/pronaos.nix
-#        ../modules/networks/upclink.nix
-        ../modules/networks/proton-vpn.nix
+        ../modules/networks/pronaos.nix
+        ../modules/networks/upclink.nix
+#        ../modules/networks/proton-vpn.nix
 
         ../modules/steam.nix
     ];
 
     programs.nm-applet.enable = true;
-
     programs.nix-ld.enable = true;
+    programs.dconf.enable = true;
 
     # Boot
     boot.loader.systemd-boot.enable = true;

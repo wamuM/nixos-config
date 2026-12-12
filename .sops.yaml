@@ -2,7 +2,7 @@ keys:
   - &master AD2C2F137AC2D58A910F4A2028F93311056DAD8D
   - &hosts
     - &joseph age1asc589elrf52wxv3fu2spawv3q36v249uk5k9tgr3lkf7d8n2a6qmw2lda
-    - &dereck
+    - &dereck age1s40hdkyrzwqk45xfa0ttmrtglh46el3285q283amrcj8dk4a9f2q8nhunn
   - &users
     - &wamu_m age10dm5wq4mcwvgwd9xsmr7lx4dq6v87rmwec927rkvnf3799qf4pfse270vn 
 creation_rules:
@@ -17,14 +17,12 @@ creation_rules:
     key_groups:
       - age:
           - *joseph
-          - *wamu_m
         pgp:
           - *master
   - path_regex: ^secrets/hosts/dereck\.yaml$
     key_groups:
       - age:
           - *dereck
-          - *wamu_m
         pgp:
           - *master
   - path_regex: ^secrets/users/wamu-m.yaml$
