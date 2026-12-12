@@ -7,6 +7,14 @@
         sops
     ];
 
+    environment.variables = {
+        SOPS_AGE_KEY_FILE = config.sops.age.keyFile;
+    };
+
+    security.sudo.extraConfig = ''
+        Defaults env_keep += "SOPS_AGE_KEY_FILE"
+    '';
+
     sops = {
         defaultSopsFile = ../../../secrets/common.yaml;
         validateSopsFiles = false;
