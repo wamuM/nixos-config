@@ -21,6 +21,7 @@
     programs.nm-applet.enable = true;
 
     programs.nix-ld.enable = true;
+    programs.dconf.enable = true;
 
     # Boot
     boot.loader.systemd-boot.enable = true;
