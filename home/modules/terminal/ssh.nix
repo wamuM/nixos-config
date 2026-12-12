@@ -1,4 +1,7 @@
 { config, inputs, lib, ... }:
+let 
+    keyFile = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
+in 
 {
 	programs.ssh.enable = false;
 
@@ -6,26 +9,19 @@
         inputs.sops-nix.homeManagerModules.sops
     ];
 
+    home.sessionVariables = {
+        SOPS_AGE_KEY_FILE = keyFile;
+    };
+
     sops = {
          age = {
-             sshKeyPaths = ["/home/${config.home.username}/.ssh/user"];
-             keyFile = "/home/${config.home.username}/.config/sops/age/keys.txt";
+             sshKeyPaths = ["${config.home.homeDirectory}/.ssh/user"];
+             keyFile = keyFile;
              generateKey = true;
         };
         # gnupg.home = lib.mkIf config.programs.gpg.enable config.programs.gpg.homedir;
     
         defaultSopsFile = ../../../secrets/users/wamu-m.yaml;
         validateSopsFiles = false;
-
-        secrets = {
-            "ssh/priv_key" = {
-                path = "${config.home.homeDirectory}/.ssh/user";
-                mode = "0600"; # Optional: restricts file permissions to wamu-m only
-            };
-            "ssh/pub_key" = {
-                path = "${config.home.homeDirectory}/.ssh/user.pub";
-                mode = "0600"; # Optional: restricts file permissions to wamu-m only
-            };
-        };
     };
 }

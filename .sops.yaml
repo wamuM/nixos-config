@@ -10,6 +10,7 @@ creation_rules:
     key_groups:
       - age:
           - *joseph
+          - *dereck
           - *wamu_m
         pgp:
           - *master

@@ -1,28 +1,31 @@
-{ pkgs, inputs, config, ...}:
+{ pkgs, inputs, config, ... }:
+let
+  sops-wrapped = pkgs.writeShellScriptBin "sops" ''
+    if [ "$(id -u)" -eq 0 ]; then
+      export SOPS_AGE_KEY_FILE="''${SOPS_AGE_KEY_FILE:-${config.sops.age.keyFile}}"
+    else
+      export SOPS_AGE_KEY_FILE="''${SOPS_AGE_KEY_FILE:-$HOME/.config/sops/age/keys.txt}"
+    fi
+    exec ${pkgs.sops}/bin/sops "$@"
+  '';
+in
 {
-    imports = [
-        inputs.sops-nix.nixosModules.sops
-    ];
-    environment.systemPackages = with pkgs; [
-        sops
-    ];
+  imports = [
+    inputs.sops-nix.nixosModules.sops
+  ];
 
-    environment.variables = {
-        SOPS_AGE_KEY_FILE = config.sops.age.keyFile;
+  environment.systemPackages = [
+    sops-wrapped
+  ];
+
+  sops = {
+    defaultSopsFile = ../../../secrets/common.yaml;
+    validateSopsFiles = false;
+
+    age = {
+      sshKeyPaths = [ "/etc/ssh/host" ];
+      keyFile = "/var/lib/sops-nix/key.txt";
+      generateKey = true;
     };
-
-    security.sudo.extraConfig = ''
-        Defaults env_keep += "SOPS_AGE_KEY_FILE"
-    '';
-
-    sops = {
-        defaultSopsFile = ../../../secrets/common.yaml;
-        validateSopsFiles = false;
-
-        age = {
-            sshKeyPaths = [ "/etc/ssh/host" ];
-            keyFile = "/var/lib/sops-nix/key.txt";
-            generateKey = true;
-        };
-    };
+  };
 }
