@@ -24,7 +24,7 @@ in {
             DNS = 10.22.1.53
 
             [Peer]
-            PublicKey = QAI1Nuo2mvWmEJgYUpyeyi7nEBX+m5QquPDLoUMymU8=
+            PublicKey = w6yIzekO1wLeP2KpOB0KNIiPoCQ2IYUg3BH6L7TFBEo=
             PresharedKey = ${config.sops.placeholder."pronaos/pres_key"}
             AllowedIPs = 10.22.0.0/16
             PersistentKeepalive = 30
