@@ -26,6 +26,16 @@ config = {
             show-icons = true;
         };
     };
+    
+    # GTK Themes
+    home.packages = with pkgs; [ hicolor-icon-theme ];
+    gtk = {
+        enable = true;
+        iconTheme = {
+            name = "Papirus";
+            package = pkgs.papirus-icon-theme;
+        };
+    };
 
     home.file."Pictures/Screenshots/.keep".text = "";
     services.flameshot = {
