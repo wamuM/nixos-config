@@ -4,7 +4,7 @@ keys:
     - &joseph age1qy5dkzra3fd6eqvuz0qc3daagjxy8lgwln9ldaysywh86xwd5ysqrryprc
     - &dereck age1s40hdkyrzwqk45xfa0ttmrtglh46el3285q283amrcj8dk4a9f2q8nhunn
   - &users
-    - &wamu_m age10dm5wq4mcwvgwd9xsmr7lx4dq6v87rmwec927rkvnf3799qf4pfse270vn 
+    - &wamu_m ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM8QV1mMgwaHpuMXB87/wfs7S0wLHKv/QEbCYygerw2s
 creation_rules:
   - path_regex: ^secrets/common\.yaml$
     key_groups:

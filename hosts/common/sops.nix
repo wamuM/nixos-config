@@ -4,7 +4,7 @@ let
     if [ "$(id -u)" -eq 0 ]; then
       export SOPS_AGE_KEY_FILE="''${SOPS_AGE_KEY_FILE:-${config.sops.age.keyFile}}"
     else
-      export SOPS_AGE_KEY_FILE="''${SOPS_AGE_KEY_FILE:-$HOME/.config/sops/age/keys.txt}"
+      export SOPS_AGE_SSH_PRIVATE_KEY_FILE="''${SOPS_AGE_SSH_PRIVATE_KEY_FILE:-$HOME/.ssh/user}"
     fi
     exec ${pkgs.sops}/bin/sops "$@"
   '';
