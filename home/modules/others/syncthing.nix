@@ -34,7 +34,7 @@ in
       options.urAccepted = -1;
 
       devices = {
-        "dereck".id = "EXUPWER-PK6GDKR-RKQX5ZQ-BGAEBP7-4O7372Y-J3WRN6D-CSJS7ME-PKCWVQT";
+        "dereck".id = "7UNBNSK-ZJEOQHT-LSOJM2A-DEZV6G2-DZLGZDP-O2BDTUP-ADAGEHM-P36BMAB";
         "joseph".id = "NATYUS3-A2UUU74-33OIUPV-RRBUU42-D23HNAM-OUM3OK5-RCUBGCR-G4SG4AO";
       };
 
