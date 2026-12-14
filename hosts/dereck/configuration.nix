@@ -6,6 +6,7 @@
 
         ../modules/docker.nix
         ../modules/flatpak.nix
+        ../modules/syncthing.nix
 
         ../modules/sessions/awesome.nix
 
@@ -15,6 +16,7 @@
 #        ../modules/networks/proton-vpn.nix
 
         ../modules/steam.nix
+
     ];
 
     programs.nm-applet.enable = true;

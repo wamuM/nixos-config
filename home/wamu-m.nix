@@ -48,6 +48,7 @@ imports = [
     ./modules/others/qalc.nix
     ./modules/others/opencpn.nix
     ./modules/others/bitwarden.nix
+    ./modules/others/syncthing.nix
 
 ];
 options = {};

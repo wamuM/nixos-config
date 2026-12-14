@@ -6,8 +6,9 @@
 
         ../modules/docker.nix
         ../modules/flatpak.nix
-        ../modules/brightnessctl.nix
+        ../modules/syncthing.nix
 
+        ../modules/brightnessctl.nix
         ../modules/sessions/awesome.nix
 
         ../modules/networks/eduroam.nix
